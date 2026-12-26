@@ -1,14 +1,10 @@
 const express = require('express');
-const router = express.Router();
+const userRouter = express.Router();
 const userController = require('../controllers/userController');
 
-// POST /api/users/register
-router.post('/register', userController.registerUser);
+// GET /auth/users (optional: fetch all users)
+userRouter.get('/', userController.fetchUsers);
+userRouter.get('/search', userController.searchUsers);
+userRouter.get('/:id', userController.getUser);
 
-// POST /api/users/login
-router.post('/login', userController.loginUser)
-
-// GET /api/users (optional: fetch all users)
-router.get('/', userController.fetchUsers);
-
-module.exports = router;
+module.exports = userRouter;

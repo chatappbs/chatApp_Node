@@ -1,5 +1,6 @@
 const express = require('express');
 const userRoutes = require("./routes/userRoutes");
+const authRoutes = require("./routes/authRoutes");
 const errorHandler = require('./middlewares/errorHandler');
 const db = require('./config/db');
 
@@ -22,7 +23,8 @@ app.get('/', async (req, res) => {
 });
 
 // Register your user routes here later:
-app.use('/api/users', userRoutes);
+app.use('/users', userRoutes);
+app.use('/auth', authRoutes);
 
 // Error Handler
 app.use(errorHandler);
