@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const userRoutes = require('./routes/userRoutes');
 const authRoutes = require('./routes/authRoutes');
 const errorHandler = require('./middlewares/errorHandler');
@@ -7,6 +8,7 @@ const db = require('./config/db');
 const app = express();
 
 // Middleware to parse incoming JSON requests
+app.use(cors({ origin: '*' }));
 app.use(express.json());
 
 // Basic health check that also verifies the database connection.
