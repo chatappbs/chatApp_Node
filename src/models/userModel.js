@@ -1,10 +1,10 @@
-const db = require("../config/db");
+const db = require('../config/db');
 
 // Create a new user
 const createUser = async (name, email, hashedPassword) => {
   const query = `
     INSERT INTO users (name, email, password, avatar_url, last_seen_at)
-    VALUES ($1, $2, $3, $4, $5)
+    VALUES ($1, $2, $3, NULL, NOW())
     RETURNING id, name, email, avatar_url, last_seen_at, created_at;
   `;
   const values = [name, email, hashedPassword];
@@ -30,14 +30,14 @@ const getUserByEmail = async (email) => {
   return result.rows[0];
 };
 
-// Find a single user by id 
+// Find a single user by id
 const getUserById = async (id) => {
   const query = "SELECT * FROM users WHERE id = $1;";
   const result = await db.query(query, [id]);
   return result.rows[0];
 };
 
-// search users
+// Search users.
 const searchUsers = async (searchTerm, currentUserId = null, limit = 20) => {
   const query = `
     SELECT id, name, email, avatar_url, last_seen_at
@@ -52,34 +52,10 @@ const searchUsers = async (searchTerm, currentUserId = null, limit = 20) => {
   return result.rows;
 };
 
-
-// Revoke refresh token
-const revokeRefreshToken = async (tokenHash) => {
-  const result = await pool.query(
-    `UPDATE refresh_tokens
-     SET revoked_at = NOW()
-     WHERE token_hash = $1 AND revoked_at IS NULL
-     RETURNING id`,
-    [tokenHash],
-  );
-  return result.rows[0];
-};
-
-// Update user's last_seen_at timestamp
-const updateLastSeen = async (userId) => {
-  await db.query(
-    `UPDATE users SET last_seen_at = NOW() WHERE id = $1`,
-    [userId]
-  );
-};
-
-
 module.exports = {
   createUser,
   getAllUsers,
   searchUsers,
   getUserByEmail,
   getUserById,
-  revokeRefreshToken,
-  updateLastSeen,
 };

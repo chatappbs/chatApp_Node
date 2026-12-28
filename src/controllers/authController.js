@@ -28,7 +28,7 @@ const registerUser = async (req, res, next) => {
     const hashedPassword = await bcrypt.hash(password, saltRounds);
 
     // 4. Save user in PostgreSQL
-    const newUser = await userModel.createUser(name, email, hashedPassword);
+    await userModel.createUser(name, email, hashedPassword);
 
     res.status(201).json({
       success: true,
@@ -112,7 +112,7 @@ const logoutUser = async (req, res, next) => {
     }
 
     // 3. Update user's last_seen_at in PostgreSQL
-    await userModel.updateLastSeen(decoded.id);
+    await authModel.updateLastSeen(decoded.id);
 
     // 4. Return success
     res.status(200).json({
